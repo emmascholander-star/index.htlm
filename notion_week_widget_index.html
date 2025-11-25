@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Veckovy — Notion-widget</title>
+  <style>
+  html,body{
+    margin:0;
+    padding:0;
+    background:transparent;
+    font-family: Inter, system-ui, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100%;
+  }
+  #weeknum{
+    font-size:48px;
+    font-weight:700;
+    color:#000;
+  }
+</style>
+</head>
+<body>
+  <div id="weeknum">v --</div>
+
+<script>
+  function getWeekNumber(d){
+    d = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    const dayNum = d.getUTCDay() || 7;
+    d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+    const yearStart = new Date(Date.UTC(d.getUTCFullYear(),0,1));
+    return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+  }
+
+  function updateWidget(){
+    const now = new Date();
+    const week = getWeekNumber(now);
+    document.getElementById('weeknum').textContent = 'v ' + String(week).padStart(2,'0');
+  }
+
+  updateWidget();
+  setInterval(updateWidget, 30_000);
+</script>
+</body>
+</html>
